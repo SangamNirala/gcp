@@ -1,0 +1,110 @@
+### AdaptiLearn API Testing
+### Use REST Client extension in VS Code or similar tools
+
+@baseUrl = http://localhost:3000/api
+@userId = test-user-123
+
+### Health Check (No auth required)
+GET {{baseUrl}}/health
+
+### Get User Profile (Auto-creates if doesn't exist)
+GET {{baseUrl}}/profile
+x-user-id: {{userId}}
+
+### List All Topics
+GET {{baseUrl}}/topics
+x-user-id: {{userId}}
+
+### List Topics with Progress
+GET {{baseUrl}}/topics?includeProgress=true
+x-user-id: {{userId}}
+
+### Get Specific Topic (Replace with actual topicId after seeding)
+GET {{baseUrl}}/topics/TOPIC_ID_HERE
+x-user-id: {{userId}}
+
+### Update User Preferences
+PATCH {{baseUrl}}/profile/preferences
+x-user-id: {{userId}}
+Content-Type: application/json
+
+{
+  "explanationDepth": "detailed",
+  "learningStyle": "analytical",
+  "analogyTypes": ["mathematical", "visual"]
+}
+
+### Start Learning Session (Replace TOPIC_ID_HERE with actual ID)
+POST {{baseUrl}}/sessions/start
+x-user-id: {{userId}}
+Content-Type: application/json
+
+{
+  "topicId": "TOPIC_ID_HERE",
+  "mode": "learning"
+}
+
+### Send Message (Replace SESSION_ID_HERE with actual session ID)
+POST {{baseUrl}}/conversation/message
+x-user-id: {{userId}}
+Content-Type: application/json
+
+{
+  "sessionId": "SESSION_ID_HERE",
+  "content": "What is quantum superposition?"
+}
+
+### Send Another Message (System will assess after 3 messages)
+POST {{baseUrl}}/conversation/message
+x-user-id: {{userId}}
+Content-Type: application/json
+
+{
+  "sessionId": "SESSION_ID_HERE",
+  "content": "How does it relate to the wave function?"
+}
+
+### Send Advanced Message (To test level detection)
+POST {{baseUrl}}/conversation/message
+x-user-id: {{userId}}
+Content-Type: application/json
+
+{
+  "sessionId": "SESSION_ID_HERE",
+  "content": "Can you explain the mathematical formalism using Hilbert space notation?"
+}
+
+### Get Session History
+GET {{baseUrl}}/sessions/SESSION_ID_HERE
+x-user-id: {{userId}}
+
+### Get User's All Sessions
+GET {{baseUrl}}/sessions
+x-user-id: {{userId}}
+
+### Pause Session
+POST {{baseUrl}}/sessions/SESSION_ID_HERE/pause
+x-user-id: {{userId}}
+
+### Resume Session
+POST {{baseUrl}}/sessions/SESSION_ID_HERE/resume
+x-user-id: {{userId}}
+
+### End Session
+POST {{baseUrl}}/sessions/SESSION_ID_HERE/end
+x-user-id: {{userId}}
+
+### Get User Progress
+GET {{baseUrl}}/profile/progress
+x-user-id: {{userId}}
+
+### Submit Feedback (Replace MESSAGE_ID_HERE)
+POST {{baseUrl}}/conversation/feedback
+x-user-id: {{userId}}
+Content-Type: application/json
+
+{
+  "messageId": "MESSAGE_ID_HERE",
+  "helpful": true,
+  "text": "Great explanation!"
+}

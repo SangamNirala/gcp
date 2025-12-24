@@ -1,0 +1,52 @@
+# Dependencies
+node_modules
+frontend/node_modules
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Build outputs
+dist
+frontend/dist
+*.tsbuildinfo
+
+# Environment files
+.env
+.env.local
+.env.*.local
+frontend/.env
+
+# Git
+.git
+.gitignore
+
+# IDE
+.vscode
+.idea
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Test files
+test-*.js
+test-*.html
+*.test.ts
+*.spec.ts
+
+# Documentation
+*.md
+!README.md
+
+# Logs
+logs
+*.log
+
+# Misc
+.editorconfig
+.prettierrc
+.eslintrc*
+nodemon.json

@@ -1,0 +1,50 @@
+# This file specifies files that are *not* uploaded to Google Cloud
+# using gcloud. It follows the same syntax as .gitignore
+
+.git
+.gitignore
+
+# Node.js dependencies
+node_modules/
+frontend/node_modules/
+
+# Build outputs (will be built in Docker)
+dist/
+frontend/dist/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+frontend/.env
+frontend/.env.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Test files
+test-*.js
+test-*.html
+*.test.ts
+*.spec.ts
+
+# Documentation
+*.md
+!README.md
+
+# Logs
+logs/
+*.log
+
+# Misc
+.editorconfig
+.prettierrc
+.eslintrc*
+nodemon.json
